@@ -1,0 +1,14 @@
+@{
+    Layout = "_Layout";
+}
+
+@model HospitalWeb.Models.Medico
+
+<h2>Registrar Nuevo Médico</h2>
+
+<form method="post" asp-action="Create">
+    <label>Id:</label><input type="number" name="Id" required /><br/>
+    <label>Nombre:</label><input type="text" name="Nombre" required /><br/>
+    <label>Especialidad:</label><input type="text" name="Especialidad" required /><br/>
+    <button type="submit">Guardar</button>
+</form>

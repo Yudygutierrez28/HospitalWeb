@@ -1,0 +1,9 @@
+C:\progamahospital\HospitalWeb\obj\Debug\net7.0\HospitalWeb.csproj.AssemblyReference.cache
+C:\progamahospital\HospitalWeb\obj\Debug\net7.0\rpswa.dswa.cache.json
+C:\progamahospital\HospitalWeb\obj\Debug\net7.0\HospitalWeb.GeneratedMSBuildEditorConfig.editorconfig
+C:\progamahospital\HospitalWeb\obj\Debug\net7.0\HospitalWeb.AssemblyInfoInputs.cache
+C:\progamahospital\HospitalWeb\obj\Debug\net7.0\HospitalWeb.AssemblyInfo.cs
+C:\progamahospital\HospitalWeb\obj\Debug\net7.0\HospitalWeb.csproj.CoreCompileInputs.cache
+C:\progamahospital\HospitalWeb\obj\Debug\net7.0\HospitalWeb.MvcApplicationPartsAssemblyInfo.cache
+C:\progamahospital\HospitalWeb\obj\Debug\net7.0\HospitalWeb.RazorAssemblyInfo.cache
+C:\progamahospital\HospitalWeb\obj\Debug\net7.0\HospitalWeb.RazorAssemblyInfo.cs

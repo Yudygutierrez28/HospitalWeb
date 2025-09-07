@@ -1,0 +1,103 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Dashboard Hospital";
+}
+
+<div class="min-h-screen bg-gray-100 p-6">
+
+    <!-- Encabezado -->
+    <header class="mb-8 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <img src="~/images/hospital.png" alt="Hospital" class="w-12 h-12">
+            <h1 class="text-3xl font-bold text-gray-800">Dashboard Hospital</h1>
+        </div>
+        <span class="text-gray-600">Bienvenido al sistema</span>
+    </header>
+
+    <!-- Tarjetas de estadísticas -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center">
+            <span class="text-gray-500 text-sm">Pacientes Registrados</span>
+            <span class="text-2xl font-bold text-green-600 mt-2">128</span>
+        </div>
+        <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center">
+            <span class="text-gray-500 text-sm">Citas Hoy</span>
+            <span class="text-2xl font-bold text-orange-500 mt-2">24</span>
+        </div>
+        <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center">
+            <span class="text-gray-500 text-sm">Médicos Activos</span>
+            <span class="text-2xl font-bold text-blue-500 mt-2">12</span>
+        </div>
+        <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center">
+            <span class="text-gray-500 text-sm">Consultas Hoy</span>
+            <span class="text-2xl font-bold text-purple-500 mt-2">8</span>
+        </div>
+    </div>
+
+    <!-- Gráficas -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-gray-700 font-semibold mb-4">Pacientes por Semana</h2>
+            <canvas id="pacientesChart" class="w-full h-64"></canvas>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-gray-700 font-semibold mb-4">Citas por Semana</h2>
+            <canvas id="citasChart" class="w-full h-64"></canvas>
+        </div>
+    </div>
+
+    <!-- Módulos rápidos -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <a href="/Pacientes" class="bg-gradient-to-br from-green-400 to-green-600 text-white font-semibold py-8 px-6 rounded-xl shadow-lg transform hover:scale-105 transition-all duration-300 flex flex-col items-center justify-center" title="Gestionar todos los pacientes">
+            <img src="~/images/paciente.png" alt="Pacientes" class="w-20 h-20 mb-4 animate-bounce">
+            Pacientes
+        </a>
+        <a href="/Medicos" class="bg-gradient-to-br from-blue-400 to-blue-600 text-white font-semibold py-8 px-6 rounded-xl shadow-lg transform hover:scale-105 transition-all duration-300 flex flex-col items-center justify-center" title="Gestionar todos los médicos">
+            <img src="~/images/medico.png" alt="Médicos" class="w-20 h-20 mb-4 animate-bounce">
+            Médicos
+        </a>
+        <a href="/Citas" class="bg-gradient-to-br from-orange-400 to-orange-600 text-white font-semibold py-8 px-6 rounded-xl shadow-lg transform hover:scale-105 transition-all duration-300 flex flex-col items-center justify-center" title="Gestionar citas programadas">
+            <img src="~/images/cita.png" alt="Citas" class="w-20 h-20 mb-4 animate-bounce">
+            Citas
+        </a>
+        <a href="/Consultas" class="bg-gradient-to-br from-purple-400 to-purple-600 text-white font-semibold py-8 px-6 rounded-xl shadow-lg transform hover:scale-105 transition-all duration-300 flex flex-col items-center justify-center" title="Ver consultas realizadas">
+            <img src="~/images/consulta.png" alt="Consultas" class="w-20 h-20 mb-4 animate-bounce">
+            Consultas
+        </a>
+    </div>
+</div>
+
+<!-- CDN Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const pacientesCtx = document.getElementById('pacientesChart').getContext('2d');
+    const pacientesChart = new Chart(pacientesCtx, {
+        type: 'line',
+        data: {
+            labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+            datasets: [{
+                label: 'Pacientes',
+                data: [12, 19, 14, 20, 25, 18, 22],
+                borderColor: '#34D399',
+                backgroundColor: 'rgba(52,211,153,0.2)',
+                tension: 0.4
+            }]
+        }
+    });
+
+    const citasCtx = document.getElementById('citasChart').getContext('2d');
+    const citasChart = new Chart(citasCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+            datasets: [{
+                label: 'Citas',
+                data: [5, 8, 6, 10, 12, 7, 9],
+                backgroundColor: '#F97316'
+            }]
+        }
+    });
+</script>

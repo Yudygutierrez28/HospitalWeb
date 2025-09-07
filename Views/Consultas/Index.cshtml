@@ -1,0 +1,54 @@
+@model List<HospitalWeb.Models.Consulta>
+@{
+    ViewData["Title"] = "Consultas";
+    Layout = "_Layout";
+}
+
+<div class="min-h-screen bg-gray-100 p-6">
+
+    <!-- Encabezado del dashboard -->
+    <header class="mb-6 flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-gray-800">Dashboard - Consultas</h1>
+        <a href="/Consultas/Create" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded shadow transition-all duration-300 flex items-center gap-2">
+            <i class="bi bi-file-medical-fill"></i> Registrar Nueva Consulta
+        </a>
+    </header>
+
+    <!-- Panel de estadísticas rápidas -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white shadow rounded-xl p-5 flex flex-col items-center">
+            <span class="text-gray-500 text-sm">Total Consultas</span>
+            <span class="text-2xl font-bold text-green-600 mt-2">@Model.Count</span>
+        </div>
+        <div class="bg-white shadow rounded-xl p-5 flex flex-col items-center">
+            <span class="text-gray-500 text-sm">Consultas Hoy</span>
+            <span class="text-2xl font-bold text-blue-600 mt-2">@Model.Count(c => c.Fecha.Date == DateTime.Now.Date)</span>
+        </div>
+        <div class="bg-white shadow rounded-xl p-5 flex flex-col items-center">
+            <span class="text-gray-500 text-sm">Consultas con Diagnóstico</span>
+            <span class="text-2xl font-bold text-orange-500 mt-2">@Model.Count(c => !string.IsNullOrEmpty(c.Diagnostico))</span>
+        </div>
+    </div>
+
+    <!-- Grid de tarjetas de consultas -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        @foreach(var consulta in Model)
+        {
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 p-5 flex flex-col">
+                <div class="flex items-center mb-3">
+                    <div class="bg-green-200 text-green-700 font-bold rounded-full w-12 h-12 flex items-center justify-center text-lg">
+                        #@consulta.Id
+                    </div>
+                    <h2 class="ml-3 text-lg font-semibold text-gray-800">Paciente #@consulta.PacienteId</h2>
+                </div>
+                <p class="text-gray-600"><strong>Médico:</strong> #@consulta.MedicoId</p>
+                <p class="text-gray-600"><strong>Fecha:</strong> @consulta.Fecha.ToString("dd/MM/yyyy HH:mm")</p>
+                <p class="text-gray-600"><strong>Diagnóstico:</strong> @consulta.Diagnostico</p>
+                <p class="text-gray-600"><strong>Tratamiento:</strong> @consulta.Tratamiento</p>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>

@@ -1,0 +1,20 @@
+@{
+    Layout = "_Layout";
+}
+
+@model HospitalWeb.Models.Cita
+
+<h2>Programar Nueva Cita</h2>
+
+<form method="post" asp-action="Create">
+    <label>Id:</label><input type="number" name="Id" required /><br/>
+    <label>PacienteId:</label><input type="number" name="PacienteId" required /><br/>
+    <label>MedicoId:</label><input type="number" name="MedicoId" required /><br/>
+    <label>Fecha:</label><input type="datetime-local" name="Fecha" required /><br/>
+    <label>Prioridad:</label>
+    <select name="Prioridad">
+        <option value="1">Urgente</option>
+        <option value="2">Normal</option>
+    </select><br/>
+    <button type="submit">Guardar</button>
+</form>
