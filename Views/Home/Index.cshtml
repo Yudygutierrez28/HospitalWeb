@@ -1,6 +1,6 @@
 ﻿@{
     Layout = "_Layout";
-    ViewData["Title"] = "Dashboard Hospital";
+    ViewData["Title"] = "Bienvenido";
 }
 
 <div class="min-h-screen bg-gray-100 p-6">
@@ -14,23 +14,23 @@
         <span class="text-gray-600">Bienvenido al sistema</span>
     </header>
 
-    <!-- Tarjetas de estadísticas -->
+    <!-- Tarjetas de estadísticas dinámicas -->
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-8">
         <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center">
             <span class="text-gray-500 text-sm">Pacientes Registrados</span>
-            <span class="text-2xl font-bold text-green-600 mt-2">128</span>
+            <span class="text-2xl font-bold text-green-600 mt-2">@ViewBag.TotalPacientes</span>
         </div>
         <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center">
             <span class="text-gray-500 text-sm">Citas Hoy</span>
-            <span class="text-2xl font-bold text-orange-500 mt-2">24</span>
+            <span class="text-2xl font-bold text-orange-500 mt-2">@ViewBag.CitasHoy</span>
         </div>
         <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center">
             <span class="text-gray-500 text-sm">Médicos Activos</span>
-            <span class="text-2xl font-bold text-blue-500 mt-2">12</span>
+            <span class="text-2xl font-bold text-blue-500 mt-2">@ViewBag.TotalMedicos</span>
         </div>
         <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center">
             <span class="text-gray-500 text-sm">Consultas Hoy</span>
-            <span class="text-2xl font-bold text-purple-500 mt-2">8</span>
+            <span class="text-2xl font-bold text-purple-500 mt-2">@ViewBag.ConsultasHoy</span>
         </div>
     </div>
 
@@ -73,14 +73,24 @@
 <!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-    const pacientesCtx = document.getElementById('pacientesChart').getContext('2d');
-    const pacientesChart = new Chart(pacientesCtx, {
+    // Datos que vienen desde el controlador
+    const pacientesData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.PacientesData));
+    const citasData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.CitasData));
+
+    // Orden de los días de la semana
+    const diasSemana = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+    // 📈 Pacientes Chart
+    const pacientesChart = new Chart(document.getElementById('pacientesChart'), {
         type: 'line',
         data: {
-            labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+            labels: diasSemana,
             datasets: [{
                 label: 'Pacientes',
-                data: [12, 19, 14, 20, 25, 18, 22],
+                data: diasSemana.map(d => {
+                    const item = pacientesData.find(x => x.Dia === d);
+                    return item ? item.Cantidad : 0;
+                }),
                 borderColor: '#34D399',
                 backgroundColor: 'rgba(52,211,153,0.2)',
                 tension: 0.4
@@ -88,14 +98,17 @@
         }
     });
 
-    const citasCtx = document.getElementById('citasChart').getContext('2d');
-    const citasChart = new Chart(citasCtx, {
+    // 📊 Citas Chart
+    const citasChart = new Chart(document.getElementById('citasChart'), {
         type: 'bar',
         data: {
-            labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+            labels: diasSemana,
             datasets: [{
                 label: 'Citas',
-                data: [5, 8, 6, 10, 12, 7, 9],
+                data: diasSemana.map(d => {
+                    const item = citasData.find(x => x.Dia === d);
+                    return item ? item.Cantidad : 0;
+                }),
                 backgroundColor: '#F97316'
             }]
         }

@@ -1,0 +1,28 @@
+@model List<string>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Buscar Paciente";
+}
+
+<h2>Buscar Paciente por Nombre</h2>
+
+<form method="get" asp-action="Buscar">
+    <input type="text" name="nombre" placeholder="Ingrese nombre" class="form-control" />
+    <button type="submit" class="btn btn-primary mt-2">Buscar</button>
+</form>
+
+@if (Model != null && Model.Count > 0)
+{
+    <h3 class="mt-4">Resultados:</h3>
+    <ul>
+        @foreach (var nombre in Model)
+        {
+            <li>@nombre</li>
+        }
+    </ul>
+}
+else if (Model != null)
+{
+    <p class="mt-4 text-danger">No se encontraron pacientes.</p>
+}

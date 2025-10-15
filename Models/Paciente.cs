@@ -1,10 +1,22 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+
 namespace HospitalWeb.Models
 {
     public class Paciente
     {
         public int Id { get; set; }
-        public string Nombre { get; set; } = string.Empty;
+
+        [Required]
+        public string Nombre { get; set; }
+
+        [Required]
         public int Edad { get; set; }
-        public string Diagnostico { get; set; } = string.Empty;
+
+        [Required]
+        public string Diagnostico { get; set; }
+
+        [Required]
+        public DateTime FechaRegistro { get; set; } = DateTime.Now;
     }
 }
